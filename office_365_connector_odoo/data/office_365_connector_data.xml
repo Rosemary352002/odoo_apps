@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Record for adding a submenu in action menu of res partner -->
+    <record id="action_export_current_contact" model="ir.actions.server">
+        <field name="name">Export Contact to Office 365</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code">
+if records:
+    for rec in records:
+        rec.action_export_current_contact()
+</field>
+
+    </record>
+    <!-- Record for adding a submenu in action menu of office connector -->
+    <record id="action_export_contacts" model="ir.actions.server">
+        <field name="name">Export Contact to Office 365</field>
+        <field name="model_id"
+               ref="office_365_connector_odoo.model_office_connector"/>
+        <field name="binding_model_id"
+               ref="office_365_connector_odoo.model_office_connector"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_export_contacts()
+        </field>
+    </record>
+    <!-- Record for adding a submenu in action menu of office connector -->
+    <record id="action_export_tasks" model="ir.actions.server">
+        <field name="name">Export Tasks to Office 365</field>
+        <field name="model_id"
+               ref="office_365_connector_odoo.model_office_connector"/>
+        <field name="binding_model_id"
+               ref="office_365_connector_odoo.model_office_connector"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_export_tasks()
+        </field>
+    </record>
+    <!-- Record for adding a submenu in action menu of office connector -->
+    <record id="action_push_events" model="ir.actions.server">
+        <field name="name">Push Events to Office 365</field>
+        <field name="model_id"
+               ref="office_365_connector_odoo.model_office_connector"/>
+        <field name="binding_model_id"
+               ref="office_365_connector_odoo.model_office_connector"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_push_events()
+        </field>
+    </record>
+</odoo>

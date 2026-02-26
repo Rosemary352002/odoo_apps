@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Action for office contacts model -->
+    <record id="office_contacts_action" model="ir.actions.act_window">
+        <field name="name">Office Contacts</field>
+        <field name="res_model">office.contacts</field>
+        <field name="view_mode">tree</field>
+    </record>
+    <!-- Office contacts tree view -->
+    <record id="office_contacts_view_tree" model="ir.ui.view">
+        <field name="name">office.contacts.view.tree</field>
+        <field name="model">office.contacts</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="function"/>
+                <field name="company"/>
+                <field name="department"/>
+                <field name="mobile"/>
+                <field name="email"/>
+                <field name="office_365_contact" invisible="1"/>
+                <field name="street" optional="hide"/>
+                <field name="city" optional="hide"/>
+                <field name="state_id" optional="hide"/>
+                <field name="country_id" optional="hide"/>
+                <field name="zip" optional="hide"/>
+                <field name="comment" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_office_connector_user,access.office.connector.user,model_office_connector,base.group_user,1,1,1,1
+access_office_contacts_user,access.office.contacts.user,model_office_contacts,base.group_user,1,1,1,1
+access_office_todo_user,access_office_todo_user,model_office_todo,base.group_user,1,1,1,1

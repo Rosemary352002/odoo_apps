@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Adding a menu under setting's technical menu -->
+    <menuitem id="office_connector_menu" name="Office 365"
+              parent="mail.mail_menu_technical"
+              action="office_connector_action"
+              sequence="4"/>
+</odoo>

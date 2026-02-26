@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Record for adding a field in res partner form view -->
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.view.form.inherit.office.365.connector.odoo</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='mobile']" position="after">
+                <field name="import_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="office_365_contact" invisible="1"/>
+                <field name="is_exported_contact" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+    <!-- Record for adding a search option in res partner -->
+    <record id="view_res_partner_filter" model="ir.ui.view">
+        <field name="name">res.partner.view.search.inherit.office.365.connector.odoo</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter" position="inside">
+                <filter string="Office 365 Imported Contacts"
+                        name="office_contacts_filter"
+                        domain="[('is_imported_contacts', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

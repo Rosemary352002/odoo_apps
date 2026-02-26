@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Action for office connector model -->
+    <record id="office_connector_action" model="ir.actions.act_window">
+        <field name="name">Office 365</field>
+        <field name="res_model">office.connector</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Office connector tree view -->
+    <record id="office_connector_view_tree" model="ir.ui.view">
+        <field name="name">office.connector.view.tree</field>
+        <field name="model">office.connector</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+    <!-- Office connector form view -->
+    <record id="office_connector_view_form" model="ir.ui.view">
+        <field name="name">office.connector.view.form</field>
+        <field name="model">office.connector</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="client_id" password='True' readonly="access_token != False"/>
+                            <field name="client_secret" password='True'
+                                   readonly="access_token != False"/>
+                        </group>
+                    </group>
+                    <group col="4">
+
+                        <!-- CONNECT BUTTON -->
+                        <group col="1">
+                            <button name="action_generate_token"
+                                    type="object"
+                                    class="btn-primary"
+                                    string="Connect"
+                                    />
+                        </group>
+
+                        <!-- TOKEN DETAILS -->
+                        <group col="2">
+
+                            <field name="access_token" string="Access Token" readonly="1" widget="CopyClipboardChar"/>
+
+                            <field name="token_expires_at" string="Expires At" readonly="1"/>
+                        </group>
+
+                    </group>
+                    <br/>
+                    <br/>
+                    <div invisible="access_token == False">
+                        <group>
+                            <group>
+                                <field name="is_sync_contact"/>
+                            </group>
+                            <group>
+                                <field name="is_sync_task"/>
+                            </group>
+                        </group>
+                    </div>
+                    <br/>
+                    <br/>
+                    <div invisible = "is_sync_contact == False">
+                        <div class="oe_button_box">
+                            <button name="action_get_office365_contacts"
+                                    type="object" class="oe_highlight"
+                                    string="Import Contacts"/>
+                        </div>
+                        <notebook
+                                invisible = "access_token == False">
+                            <page string="Imported Contacts">
+                                <field name="contacts_ids"/>
+                            </page>
+                        </notebook>
+                    </div>
+                    <div invisible = "is_sync_task == False">
+                        <group>
+                            <group>
+                                <field name="user_id"/>
+                            </group>
+                        </group>
+                        <div class="oe_button_box">
+                            <button name="action_import_todo"
+                                    type="object" class="oe_highlight"
+                                    string="Import ToDo"/>
+                        </div>
+                        <notebook>
+                            <page string="Imported ToDo">
+                                <field name="todo_ids"/>
+                            </page>
+                        </notebook>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
+
+
+
+<!--<?xml version="1.0" encoding="UTF-8"?>-->
+<!--<odoo>-->
+
+<!--    <record id="office_connector_view_form" model="ir.ui.view">-->
+<!--        <field name="name">office.connector.view.form</field>-->
+<!--        <field name="model">office.connector</field>-->
+<!--        <field name="arch" type="xml">-->
+
+<!--            <form>-->
+<!--                <sheet>-->
+
+<!--                    &lt;!&ndash; BASIC DETAILS &ndash;&gt;-->
+<!--                    <group>-->
+<!--                        <group>-->
+<!--                            <field name="name"/>-->
+<!--                            <field name="client_id"-->
+<!--                                   password="True"-->
+<!--                                   readonly="access_token != False"/>-->
+<!--                            <field name="client_secret"-->
+<!--                                   password="True"-->
+<!--                                   readonly="access_token != False"/>-->
+<!--                        </group>-->
+<!--                    </group>-->
+
+<!--                    &lt;!&ndash; CONNECT + TOKEN INFO (PROPERLY ALIGNED) &ndash;&gt;-->
+<!--                    <group col="4">-->
+
+<!--                        &lt;!&ndash; CONNECT BUTTON &ndash;&gt;-->
+<!--                        <group col="1">-->
+<!--                            <button name="action_generate_token"-->
+<!--                                    type="object"-->
+<!--                                    class="btn-primary"-->
+<!--                                    string="Connect"-->
+<!--                                    attrs="{'invisible': [('access_token', '!=', False)]}"/>-->
+<!--                        </group>-->
+
+<!--                        &lt;!&ndash; TOKEN DETAILS &ndash;&gt;-->
+<!--                        <group col="2"-->
+<!--                               attrs="{'invisible': [('access_token', '=', False)]}">-->
+<!--                            <label string="Access Token"/>-->
+<!--                            <field name="access_token" readonly="1"/>-->
+
+<!--                            <label string="Expires At"/>-->
+<!--                            <field name="token_expires_at" readonly="1"/>-->
+<!--                        </group>-->
+
+<!--                    </group>-->
+
+<!--                    &lt;!&ndash; SYNC OPTIONS &ndash;&gt;-->
+<!--                    <group attrs="{'invisible': [('access_token', '=', False)]}">-->
+<!--                        <group>-->
+<!--                            <field name="is_sync_contact"/>-->
+<!--                        </group>-->
+<!--                        <group>-->
+<!--                            <field name="is_sync_task"/>-->
+<!--                        </group>-->
+<!--                    </group>-->
+
+<!--                    &lt;!&ndash; CONTACT SYNC &ndash;&gt;-->
+<!--                    <group attrs="{'invisible': [('is_sync_contact', '=', False)]}">-->
+<!--                        <div class="oe_button_box">-->
+<!--                            <button name="action_get_office365_contacts"-->
+<!--                                    type="object"-->
+<!--                                    class="oe_highlight"-->
+<!--                                    string="Import Contacts"/>-->
+<!--                        </div>-->
+
+<!--                        <notebook>-->
+<!--                            <page string="Imported Contacts">-->
+<!--                                <field name="contacts_ids"/>-->
+<!--                            </page>-->
+<!--                        </notebook>-->
+<!--                    </group>-->
+
+<!--                    &lt;!&ndash; TODO SYNC &ndash;&gt;-->
+<!--                    <group attrs="{'invisible': [('is_sync_task', '=', False)]}">-->
+<!--                        <group>-->
+<!--                            <field name="user_id"/>-->
+<!--                        </group>-->
+
+<!--                        <div class="oe_button_box">-->
+<!--                            <button name="action_import_todo"-->
+<!--                                    type="object"-->
+<!--                                    class="oe_highlight"-->
+<!--                                    string="Import ToDo"/>-->
+<!--                        </div>-->
+
+<!--                        <notebook>-->
+<!--                            <page string="Imported ToDo">-->
+<!--                                <field name="todo_ids"/>-->
+<!--                            </page>-->
+<!--                        </notebook>-->
+<!--                    </group>-->
+
+<!--                </sheet>-->
+<!--            </form>-->
+
+<!--        </field>-->
+<!--    </record>-->
+
+<!--</odoo>-->
+

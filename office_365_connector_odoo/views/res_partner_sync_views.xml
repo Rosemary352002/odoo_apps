@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Add Auto-Sync buttons to Contact Form -->
+    <record id="view_partner_form_office365_sync" model="ir.ui.view">
+        <field name="name">res.partner.form.office365.sync</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add buttons in header next to existing buttons -->
+            <xpath expr="//sheet" position="before">
+                <!-- Manual Sync Button -->
+               <header>
+                <!-- Toggle Auto-Sync Button -->
+                   <button name="action_sync_to_office365"
+                        string="Sync to Office 365"
+                        type="object"
+                        class="oe_highlight"
+
+                        icon="fa-refresh"
+                        help="Manually sync this contact to Office 365"/>
+<!--                <button name="action_toggle_auto_sync"-->
+<!--                        string="Disable Auto-Sync"-->
+<!--                        type="object"-->
+<!--                        class="btn btn-primary"-->
+<!--                        invisible="not is_exported_contact or not automatic_sync_to_office"-->
+<!--                        icon="fa-toggle-on"-->
+<!--                        help="Disable automatic synchronization to Office 365"/>-->
+
+<!--                <button name="action_toggle_auto_sync"-->
+<!--                        string="Enable Auto-Sync"-->
+<!--                        type="object"-->
+<!--                        class="btn btn-primary"-->
+<!--                        invisible="not is_exported_contact or automatic_sync_to_office"-->
+<!--                        icon="fa-toggle-off"-->
+<!--                        help="Enable automatic synchronization to Office 365"/>-->
+               </header>
+            </xpath>
+
+            <!-- Add Auto-Sync field to form (optional - shows sync status) -->
+<!--            <xpath expr="//field[@name='website']" position="after">-->
+<!--                <field name="automatic_sync_to_office"-->
+<!--                       invisible="not is_exported_contact"-->
+<!--                       readonly="1"-->
+<!--                       widget="boolean_toggle"/>-->
+<!--            </xpath>-->
+
+        </field>
+    </record>
+</odoo>
+
+
+
+
+
